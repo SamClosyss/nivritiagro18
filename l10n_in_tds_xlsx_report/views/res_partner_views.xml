@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_l10n_in_tds_xlsx_report" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.l10n_in_tds_xlsx_report</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="l10n_in.l10n_in_view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='l10n_in_pan']" position="after">
+                <field name="l10n_in_tds_deduction" invisible="'IN' not in fiscal_country_codes or not l10n_in_pan" readonly="parent_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
